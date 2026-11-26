@@ -2,6 +2,14 @@
 
 Each version of the WorldPlane plugin for Claude Code and Codex, and of the `worldplane` skill inside it, newest first. Every version is also a tag (`v0.1.0`), so its files stay available.
 
+## 0.2.21 (2026-11-26)
+
+- Vehicles and mounts, from plugins 0.4.15: an entity attached to another entity, or a character standing on one, crosses a border with its carrier in one step (ADR 0031).
+  - The cross-server reference has a new section, "Carrying other entities": what the plugin moves, what the game carries itself (the vehicle's state by id, its crew, its momentum), how `CanHandOff`, `BeginPlay` and `EndPlay` take part, and `WorldPlane::IsLeavingServer`, which tells a crossing from a death. Vehicles are no longer listed as not covered.
+  - The API reference documents `WPCarriers.h`.
+  - Troubleshooting covers a vehicle that leaves its rider at the border, and the new `WP_CARRIED_HANDOFF`, `WP_CARRIED_WAIT` and `WP_CARRIED_LOST` lines.
+- Update rates, from plugins 0.4.15: the gateway sends an actor to clients in the frame its server changed it. Troubleshooting explains an actor that moved in jerks behind the gateway because its server raised its `NetUpdateFrequency` at run time.
+
 ## 0.2.20 (2026-11-09)
 
 - Gameplay tags, from plugins 0.4.14: tag events a client registers on an ability system before the actor's first replicated state now fire when the tag arrives.

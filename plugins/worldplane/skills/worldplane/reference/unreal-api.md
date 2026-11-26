@@ -204,6 +204,35 @@ void UMyCombatSubsystem::HandleReplaced(uint64 EntityId, AActor& Old, AActor& Ne
 
 Code that lets go of an actor in its `OnDestroyed` or `EndPlay` (a third-party threat table) can ask `GetReplacement(Old)` there instead: non-null means the entity is still here under another actor. `WP_ACTOR_REPLACED entity=… Old -> New (departed|arrived) ai_refs=N` logs each replacement.
 
+## Carriers and leaving (`WPCarriers.h`, ADR 0031)
+
+```cpp
+namespace WorldPlane
+{
+    struct FWPCarriers { AActor* Nearest; AActor* Root; int32 Depth; bool IsCarried() const; };
+    AActor* GetCarrier(const AActor& Actor);        // what it is attached to, else what a character stands on
+    FWPCarriers FindCarriers(const AActor& Actor);  // the entities this server owns that carry it
+    bool IsLeavingServer(const AActor& Actor);      // its EndPlay here is a crossing, not a death
+}
+```
+
+An entity that is carried (`IsCarried()`) crosses a border with its `Root` carrier, in one step, and is attached again to its `Nearest` one on the next server ([cross-server.md](cross-server.md#carrying-other-entities)). The plugin uses these itself; a game calls `FindCarriers` only to ask the same question.
+
+`IsLeavingServer` is true from just before an entity's `EndPlay` on the server it leaves until the actor is gone, for every handoff. Ask it in `EndPlay` and `OnDestroyed`, of the actor itself and of the entities that leave with it:
+
+```cpp
+void AMyBoat::EndPlay(const EEndPlayReason::Type Reason)
+{
+    if (HasAuthority() && !WorldPlane::IsLeavingServer(*this))
+    {
+        EjectEveryone();   // sunk or recalled; a boat that crosses a border keeps its crew
+    }
+    Super::EndPlay(Reason);
+}
+```
+
+Console: `wp.Handoff.CarriedMoveWithCarrier` (default 1). Log lines: `WP_CARRIED_HANDOFF`, `WP_CARRIED_WAIT`, `WP_CARRIED_LOST`.
+
 ## Owner calls (`WPOwnerCalls.h`)
 
 A call that changes another server's entity must run on that entity's owner. Three ways, from no code to one line:
