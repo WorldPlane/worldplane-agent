@@ -2,6 +2,10 @@
 
 Each version of the WorldPlane plugin for Claude Code and Codex, and of the `worldplane` skill inside it, newest first. Every version is also a tag (`v0.1.0`), so its files stay available.
 
+## 0.2.22 (2026-11-26)
+
+- Vehicles, from plugins 0.4.16: a player attached to something that moves keeps their own character. Troubleshooting explains the symptom (the client connected with no pawn while the vehicle carries on, `WP_VIEW_STALE ... unmoved_s=` on the servers) and the gateway's `carried_views=` counter.
+
 ## 0.2.21 (2026-11-26)
 
 - Vehicles and mounts, from plugins 0.4.15: an entity attached to another entity, or a character standing on one, crosses a border with its carrier in one step (ADR 0031).
