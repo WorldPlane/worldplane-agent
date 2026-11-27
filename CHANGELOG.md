@@ -2,6 +2,10 @@
 
 Each version of the WorldPlane plugin for Claude Code and Codex, and of the `worldplane` skill inside it, newest first. Every version is also a tag (`v0.1.0`), so its files stay available.
 
+## 0.2.23 (2026-11-26)
+
+- Handles, from plugins 0.4.17: troubleshooting explains a player who keeps their character after a crossing but can no longer act (`Forged object`, `Protocol mismatch prevents binding` and `Unable to create RPC` in the gateway's log), and that objects created without a name now get server-local handles. The cross-server reference says which run-time objects keep their handle across a crossing: named ones, created in the same order on every server.
+
 ## 0.2.22 (2026-11-26)
 
 - Vehicles, from plugins 0.4.16: a player attached to something that moves keeps their own character. Troubleshooting explains the symptom (the client connected with no pawn while the vehicle carries on, `WP_VIEW_STALE ... unmoved_s=` on the servers) and the gateway's `carried_views=` counter.
